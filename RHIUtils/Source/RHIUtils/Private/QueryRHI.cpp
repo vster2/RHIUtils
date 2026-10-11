@@ -62,7 +62,7 @@ void UQueryRHI::RestartGame()
 {
 #if !UE_EDITOR
 	FString ExePath = FPlatformProcess::ExecutablePath();
-	FString CMDLine = TEXT("");
+	FString CMDLine = FCommandLine::Get();
 	FPlatformProcess::CreateProc(*ExePath, *CMDLine, true, false, false, nullptr, 0, nullptr, nullptr);
 	
 	FPlatformMisc::RequestExit(false);
