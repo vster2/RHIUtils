@@ -56,5 +56,10 @@ public class RHIUtils : ModuleRules
 			PublicSystemLibraries.Add("dxgi.lib");
 			PublicAdditionalLibraries.Add("mscms.lib");
 		}
+
+		if (Target.Platform == UnrealTargetPlatform.Linux && ((Target.Version.MajorVersion == 5 && Target.Version.MinorVersion >= 7) || Target.Version.MajorVersion > 5))
+		{
+			PublicDependencyModuleNames.Add("SDL3");
+		}
 	}
 }

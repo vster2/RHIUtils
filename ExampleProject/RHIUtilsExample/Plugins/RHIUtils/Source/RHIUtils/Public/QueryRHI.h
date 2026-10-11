@@ -59,6 +59,12 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "RHI")
 	static bool UsingMetal();
 	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "OS", meta = (DisplayName = "Get SDL Driver", Tooltip = "This is only for a native Linux game and will return if it's running through native Wayland or X11, this is only relevant on UE 5.7+ because on earlier versions you can't run the game through native Wayland."))
+	static FString GetSDLDriver();
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "OS", meta = (Tooltip = "This is only for a native Linux game and will check if it's running through native Wayland or X11, this is only relevant on UE 5.7+ because on earlier versions you can't run the game through native Wayland."))
+	static bool UsingNativeWayland();
+	
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HDR")
 	static bool IsHDRSupported(bool CheckDisplaySupportAsWell = true);
 	
@@ -67,4 +73,7 @@ public:
 	
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "OS", meta = (DisplayName = "Is Running Through Wine/Proton", Tooltip = "If the player is running the Windows version of the game on Linux they would use wine or proton"))
 	static bool IsRunningThroughWineProton();
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "RT", meta = (Tooltip = "This checks if it's supported by the GPU and the current RHI. This can still return true if hardware ray tracing support is disabled in project settings."))
+	static bool IsRayTracingSupported();
 };

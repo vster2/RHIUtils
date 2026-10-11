@@ -16,6 +16,10 @@
 #include "HDRCmd.h"
 #endif
 
+#if PLATFORM_LINUX && ((ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 7) || ENGINE_MAJOR_VERSION > 5)
+#include <SDL3/SDL_video.h>
+#endif
+
 FString UQueryRHI::GetGameVersion()
 {
 	FString ProjectVersion = "";
@@ -62,7 +66,7 @@ void UQueryRHI::RestartGame()
 {
 #if !UE_EDITOR
 	FString ExePath = FPlatformProcess::ExecutablePath();
-	FString CMDLine = TEXT("");
+	FString CMDLine = FCommandLine::Get();
 	FPlatformProcess::CreateProc(*ExePath, *CMDLine, true, false, false, nullptr, 0, nullptr, nullptr);
 	
 	FPlatformMisc::RequestExit(false);
@@ -111,6 +115,24 @@ bool UQueryRHI::UsingMetal()
 	return GetRHIName() == "Metal";
 }
 
+FString UQueryRHI::GetSDLDriver()
+{
+#if PLATFORM_LINUX && ((ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 7) || ENGINE_MAJOR_VERSION > 5)
+	return SDL_GetCurrentVideoDriver();
+#else
+	return "Not On Linux";
+#endif
+}
+
+bool UQueryRHI::UsingNativeWayland()
+{
+#if PLATFORM_LINUX && ((ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 7) || ENGINE_MAJOR_VERSION > 5)
+	return GetSDLDriver().Equals("Wayland", ESearchCase::IgnoreCase);
+#else
+	return "Not On Linux";
+#endif
+}
+
 bool UQueryRHI::IsHDRSupported(bool CheckDisplaySupportAsWell)
 {
 	bool Result = false;
@@ -153,4 +175,9 @@ bool UQueryRHI::IsRunningThroughWineProton()
 	}
 #endif
 	return false;
+}
+
+bool UQueryRHI::IsRayTracingSupported()
+{
+	return GRHISupportsRayTracing;
 }

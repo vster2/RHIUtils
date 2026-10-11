@@ -1,19 +1,18 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.0",
+	"VersionName": "1.1",
 	"FriendlyName": "RHI Utils",
-	"Description": "This adds various utilities like changing if HDR is enabled in Windows settings, if HDR is supported by the OS and the display, checking which RHI the game is using, which OS the game is running on including if the game is running through Wine/Proton, and has a function to restart the game. To switch the Windows HDR setting this plugin does use code from res2k's HDRTray program https://github.com/res2k/HDRTray",
+	"Description": "This adds various utilities like changing if HDR is enabled in Windows settings, checking if HDR is supported by the OS and the display, checking which RHI the game is using, which OS the game is running on including if the game is running through Wine/Proton, and has a function to restart the game. To switch the Windows HDR setting this plugin does use code from res2k's HDRTray program https://github.com/res2k/HDRTray",
 	"Category": "Rendering",
 	"CreatedBy": "vster",
 	"CreatedByURL": "https://github.com/vster2/HDRTray-UnrealEngine/tree/main",
 	"DocsURL": "",
 	"MarketplaceURL": "",
 	"SupportURL": "",
+	"EngineVersion": "5.8.0",
 	"CanContainContent": false,
-	"IsBetaVersion": false,
-	"IsExperimentalVersion": false,
-	"Installed": false,
+	"Installed": true,
 	"Modules": [
 		{
 			"Name": "RHIUtils",
@@ -26,5 +25,7 @@
 				"Mac"
 			]
 		}
-	]
+	],
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false
 }
