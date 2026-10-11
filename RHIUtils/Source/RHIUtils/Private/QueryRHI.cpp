@@ -129,7 +129,7 @@ bool UQueryRHI::UsingNativeWayland()
 #if PLATFORM_LINUX && ((ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION >= 7) || ENGINE_MAJOR_VERSION > 5)
 	return GetSDLDriver().Equals("Wayland", ESearchCase::IgnoreCase);
 #else
-	return "Not On Linux";
+	return false;
 #endif
 }
 
@@ -137,14 +137,9 @@ bool UQueryRHI::IsHDRSupported(bool CheckDisplaySupportAsWell)
 {
 	bool Result = false;
 	
-	if (CheckDisplaySupportAsWell == true)
-	{
-		return DoesDisplaySupportHDR();
-	}
-	
 	if (UGameUserSettings* GameSettings = GEngine->GetGameUserSettings())
 	{
-		Result = GameSettings->SupportsHDRDisplayOutput() && (UsingDirectX() || UsingMetal());
+		Result = (GameSettings->SupportsHDRDisplayOutput() && (UsingDirectX() || UsingMetal())) && (CheckDisplaySupportAsWell == false || DoesDisplaySupportHDR());
 	}
 	
 	return Result;
