@@ -102,7 +102,7 @@ static bool IsWindows11_24H2OrGreater ()
 #include "HDRCmd.generated.h"
 
 UCLASS()
-class UHDRCmd : public UBlueprintFunctionLibrary
+class RHIUTILS_API UHDRCmd : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 	

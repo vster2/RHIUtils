@@ -15,7 +15,7 @@ enum ECurrentRHI
 };
 
 UCLASS()
-class UQueryRHI : public UBlueprintFunctionLibrary
+class RHIUTILS_API UQueryRHI : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 
